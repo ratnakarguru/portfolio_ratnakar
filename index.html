@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ratnakar Guru — Software Developer</title>
+  <title>Ratnakar Guru | Software Developer — Python & Backend</title>
+  <meta name="description" content="Portfolio of Ratnakar Guru, a software developer focused on Python, FastAPI, Django, REST APIs and relational databases.">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,6 +219,7 @@
 
     .tech-stack {
       display: flex;
+      flex-wrap: wrap;
       gap: 2rem;
       margin-bottom: 2.5rem;
     }
@@ -681,39 +683,78 @@
         grid-template-columns: 1fr;
       }
     }
+    /* Accessibility and recruiter-friendly project actions */
+    section { scroll-margin-top: 90px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #aabaff; outline-offset: 5px; }
+    .skip-link { position: fixed; top: 8px; left: 12px; z-index: 1200; padding: .65rem 1rem; background: var(--text-main); color: var(--bg-main); transform: translateY(-150%); border-radius: 8px; }
+    .skip-link:focus { transform: translateY(0); }
+    .menu-toggle { border: 0; background: transparent; padding: .6rem; }
+    .nav-links { gap: 1.25rem; }
+    .section-intro { color: var(--text-muted); margin: -1.8rem 0 2rem; max-width: 760px; }
+    .project-type { font-size: .72rem; color: var(--text-sub); text-align: right; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--border-color); }
+    .project-actions a { color: #aabaff; font-size: .88rem; font-weight: 500; }
+    .project-actions a:hover { text-decoration: underline; }
+    .project-note { display: block; color: var(--text-muted); margin-top: .8rem; font-size: .78rem; }
+    .all-projects { margin-top: 2rem; }
+    .contact-panel { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 16px; padding: clamp(1.5rem, 4vw, 3rem); }
+    .contact-panel .section-title { margin-bottom: 1rem; }
+    .contact-panel p { color: var(--text-sub); max-width: 650px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+    .projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+    @media (max-width: 1100px) { .nav-links { gap: .8rem; } }
+    @media (max-width: 900px) {
+      #hero { padding-top: 110px; }
+      .nav-links { visibility: hidden; gap: 1.5rem; }
+      .nav-links.active { visibility: visible; }
+      .hero-image-wrapper img { max-width: 300px; }
+    }
+    @media (max-width: 480px) {
+      .contact-links { flex-direction: column; }
+      .contact-links a { width: 100%; }
+      .section-intro { margin-top: -1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Navigation -->
   <header>
     <div class="container">
-      <nav>
+      <nav aria-label="Main navigation">
         <a href="#hero" class="logo">Ratnakar <span>Guru</span></a>
         
-        <ul class="nav-links">
+        <ul class="nav-links" id="site-navigation">
           <li><a href="#hero" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         
         <div class="social-icons">
-          <a href="https://github.com/ratnakarguru" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="https://linkedin.com/in/ratnakarguru-290a5023b" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="mailto:ratnakarguru16@gmail.com"><i class="fas fa-envelope"></i></a>
+          <a href="https://github.com/ratnakarguru" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/ratnakarguru-290a5023b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:ratnakarguru16@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
         </div>
 
         <!-- Hamburger Icon -->
-        <div class="menu-toggle">
-          <i class="fas fa-bars"></i>
-        </div>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
       </nav>
     </div>
   </header>
 
+  <main id="main-content">
   <!-- Hero Section -->
   <section id="hero">
     <div class="container">
@@ -721,8 +762,8 @@
         <div class="hero-text">
           <div class="greeting">👋 Hi, I'm</div>
           <h1>Ratnakar <span>Guru</span></h1>
-          <h2>Software Developer</h2>
-          <p>I'm a fresher software developer based in Bengaluru, passionate about building scalable web applications and solving real-world problems with clean code.</p>
+          <h2>Software Developer · Python &amp; Backend</h2>
+          <p>I'm a software developer with nearly one year of professional experience in web development and maintenance. I build Python backend applications with FastAPI, Django, REST APIs and relational databases, with a focus on clean, maintainable code.</p>
           
           <div class="tech-stack">
             <div class="tech-item">
@@ -730,8 +771,8 @@
               <span>Python</span>
             </div>
             <div class="tech-item">
-              <i class="fa-brands fa-php" style="color: #3776AB;"></i>
-              <span>PHP</span>
+              <i class="fas fa-code" style="color: #6abf9f;"></i>
+              <span>Django</span>
             </div>
             <div class="tech-item">
               <i class="fas fa-bolt" style="color: #009688;"></i>
@@ -745,10 +786,6 @@
               <i class="fas fa-database" style="color: #336791;"></i>
               <span>SQL</span>
             </div>
-            <div class="tech-item">
-              <i class="fa-brands fa-aws"  style="color: #336791;"></i>
-              <span>AWS</span>
-            </div>
           </div>
 
           <div class="hero-buttons">
@@ -756,18 +793,18 @@
               <i class="fas fa-briefcase"></i> View My Projects &rarr;
             </a>
             <a href="Ratnakar_Guru_BTech_CSE.docx" class="btn btn-outline" download>
-              <i class="far fa-file-alt"></i> Download Resume
+              <i class="far fa-file-alt"></i> Download CV (DOCX)
             </a>
           </div>
 
           <div class="location">
-            <i class="fas fa-map-marker-alt"></i> Bengaluru, India
+            <i class="fas fa-map-marker-alt"></i> India
           </div>
         </div>
 
         <div class="hero-image-wrapper">
           <div class="blob-bg"></div>
-          <img src="profile.png" alt="Ratnakar Guru">
+          <img src="profile.png" alt="Portrait of Ratnakar Guru" decoding="async">
         </div>
       </div>
     </div>
@@ -777,9 +814,54 @@
   <section id="about">
     <div class="container">
       <h2 class="section-title">About Me</h2>
-      <p>I'm a B.Tech Computer Science graduate from Gandhi Institute For Technology with a passion for building robust, user-friendly digital systems.</p>
-      <p>My stack spans Python, Django, FastAPI, PHP, Laravel, React.js, and MySQL. I enjoy working across the full stack, from designing relational database schemas to crafting responsive frontends.</p>
-      <p>I've worked on real-world government-scale websites, built end-to-end web applications, and consistently followed agile methodologies in professional settings.</p>
+      <p>I am a B.Tech Computer Science and Engineering graduate from Gandhi Institute For Technology, with nearly one year of professional experience in software development, debugging and web application maintenance.</p>
+      <p>My primary interests are Python backend development, REST API design and relational databases. I have built projects using FastAPI, Django, SQLAlchemy, MySQL and React, and have professional experience with PHP and jQuery.</p>
+      <p>My professional work has included maintaining government websites, optimizing SQL queries and collaborating on feature improvements. Through personal projects, I have also explored authentication, API integration and application deployment. I am interested in deepening my understanding of cloud technologies, software reliability and application security.</p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-intro">Selected projects demonstrating backend development, REST APIs, databases and authentication.</p>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-header"><i class="far fa-folder-open folder-icon" aria-hidden="true"></i><span class="project-type">Full-stack · Python</span></div>
+          <h3>Workline — Job Portal</h3>
+          <p>Developed a recruitment platform with a FastAPI backend and React frontend. The API supports authentication, user roles, candidate profiles, resume uploads and job listings, using SQLAlchemy for database access. Configured CORS for local development and the deployed frontend.</p>
+          <div class="project-tech"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>React</span><span>REST APIs</span></div>
+          <div class="project-actions">
+            <a href="https://github.com/ratnakarguru/jobportal" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Source code</a>
+            <a href="https://worklinejob.netlify.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live demo</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-header"><i class="far fa-folder-open folder-icon" aria-hidden="true"></i><span class="project-type">Backend · Python</span></div>
+          <h3>URL Shortener &amp; Analytics</h3>
+          <p>Developed a Django service that creates short URLs, supports custom aliases, redirects users to the original address and tracks click statistics. Includes documented REST endpoints and a SQLite database for local development.</p>
+          <div class="project-tech"><span>Python</span><span>Django</span><span>SQLite</span><span>REST APIs</span></div>
+          <div class="project-actions"><a href="https://github.com/ratnakarguru/url_shortener" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Source code &amp; API docs</a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-header"><i class="far fa-folder-open folder-icon" aria-hidden="true"></i><span class="project-type">Authentication · Web &amp; Android</span></div>
+          <h3>Domain Auth — Google Sign-In</h3>
+          <p>Built a cross-platform authentication assignment using Google OAuth and Firebase Authentication. Implemented verified-email and exact-domain checks, protected dashboard navigation, session restoration and sign-out. Deployed a web version and produced an Android build.</p>
+          <div class="project-tech"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Firebase Auth</span><span>OAuth 2.0</span></div>
+          <div class="project-actions">
+            <a href="https://github.com/ratnakarguru/domain-auth-app" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Source code</a>
+            <a href="https://ratnakar-domain-auth-app.netlify.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live demo</a>
+          </div>
+          <small class="project-note">Dashboard access requires an eligible verified email domain.</small>
+        </article>
+        <article class="project-card">
+          <div class="project-header"><i class="far fa-folder-open folder-icon" aria-hidden="true"></i><span class="project-type">Web application · PHP</span></div>
+          <h3>Hotel Booking Web App</h3>
+          <p>Built a hotel booking application supporting room listings, reservations and booking data management.</p>
+          <div class="project-tech"><span>PHP</span><span>MySQL</span><span>XAMPP</span></div>
+        </article>
+      </div>
+      <a class="btn btn-outline all-projects" href="https://github.com/ratnakarguru?tab=repositories" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Explore GitHub repositories</a>
     </div>
   </section>
 
@@ -799,8 +881,8 @@
           </div>
           <div class="timeline-content">
             <ul>
-              <li>Maintained OFDC & MKCG government websites serving thousands of users.</li>
-              <li>Optimized SQL queries, resulting in a measurable reduction in page load time.</li>
+              <li>Maintained OFDC and MKCG government websites, supporting existing functionality and ongoing improvements.</li>
+              <li>Optimized SQL queries to improve database performance and page responsiveness.</li>
               <li>Fixed critical UI bugs and collaborated on feature enhancements using PHP and jQuery.</li>
               <li>Participated in Agile sprints, code reviews, and sprint planning sessions.</li>
             </ul>
@@ -836,7 +918,7 @@
             <ul>
               <li>Built responsive HTML/CSS blogs and portfolio sites.</li>
               <li>Conducted QA testing for Happily Health & Spotify applications.</li>
-              <li>Logged bugs and created 25 comprehensive test cases in MS Excel, improving defect tracking accuracy.</li>
+              <li>Logged bugs and created 25 test cases in MS Excel to support defect tracking.</li>
             </ul>
           </div>
         </div>
@@ -852,7 +934,7 @@
       <div class="skills-grid">
         
         <div class="skill-category">
-          <h3>Backend</h3>
+          <h3>Backend &amp; API Development</h3>
           <div class="skill-tags">
             <span class="skill-tag">Python</span>
             <span class="skill-tag">Django</span>
@@ -860,6 +942,8 @@
             <span class="skill-tag">PHP</span>
             <span class="skill-tag">Laravel</span>
             <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">SQLAlchemy</span>
+            <span class="skill-tag">Google OAuth 2.0</span>
             <span class="skill-tag">RESTful APIs</span>
           </div>
         </div>
@@ -869,6 +953,7 @@
           <div class="skill-tags">
             <span class="skill-tag">JavaScript (ES6+)</span>
             <span class="skill-tag">React.js</span>
+            <span class="skill-tag">React Native (Expo)</span>
             <span class="skill-tag">HTML5</span>
             <span class="skill-tag">CSS3</span>
             <span class="skill-tag">Bootstrap</span>
@@ -879,6 +964,7 @@
           <h3>Tools & Databases</h3>
           <div class="skill-tags">
             <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">SQLite</span>
             <span class="skill-tag">MongoDB</span>
             <span class="skill-tag">Git / GitHub</span>
             <span class="skill-tag">Postman</span>
@@ -895,64 +981,6 @@
             <span class="skill-tag">pytest</span>
             <span class="skill-tag">Agile/Scrum</span>
             <span class="skill-tag">OOP</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-        
-        <div class="project-card">
-          <div class="project-header">
-            <i class="far fa-folder-open folder-icon"></i>
-            <div class="project-links">
-              <a href="https://worklinejob.netlify.app/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <h3>Workline — Job Portal</h3>
-          <p>Built a full-stack job portal featuring candidate profiles, resume upload, job listings, and role-based authentication. Developed with a React frontend consuming a self-built FastAPI RESTful API layer and a custom MySQL/SQLAlchemy schema.</p>
-          <div class="project-tech">
-            <span>React.js</span>
-            <span>FastAPI</span>
-            <span>MySQL</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-header">
-            <i class="far fa-folder-open folder-icon"></i>
-            <div class="project-links">
-              <a href="#"><i class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <h3>URL Shortener</h3>
-          <p>Built an end-to-end URL shortening platform with custom short links and real-time click/usage tracking functionalities.</p>
-          <div class="project-tech">
-            <span>Python</span>
-            <span>Django</span>
-            <span>MySQL</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-header">
-            <i class="far fa-folder-open folder-icon"></i>
-            <div class="project-links">
-              <a href="#"><i class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <h3>Hotel Booking Web App</h3>
-          <p>Built a hotel booking web application handling room listings, dynamic bookings, and secure reservation data management.</p>
-          <div class="project-tech">
-            <span>PHP</span>
-            <span>MySQL</span>
-            <span>XAMPP</span>
           </div>
         </div>
 
@@ -985,6 +1013,21 @@
     </div>
   </section>
 
+  <section id="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <h2 class="section-title">Get in Touch</h2>
+        <p>I'm open to software engineering opportunities and conversations about Python backend development and full-stack applications.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:ratnakarguru16@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+          <a class="btn btn-outline" href="https://github.com/ratnakarguru" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+          <a class="btn btn-outline" href="https://linkedin.com/in/ratnakarguru-290a5023b" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -996,54 +1039,51 @@
   </footer>
 
   <script>
-    // Simple Active Link Highlighting on Scroll
-    const sections = document.querySelectorAll('section');
-    const navLinksList = document.querySelectorAll('.nav-links a');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinksList.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').includes(current)) {
-          link.classList.add('active');
-        }
-      });
-    });
-
-    // Mobile Menu Toggle
-    const menuToggle = document.querySelector('.menu-toggle');
+    const sections = document.querySelectorAll('main section[id]');
     const navLinks = document.querySelector('.nav-links');
-    const navItems = document.querySelectorAll('.nav-links li a');
+    const navItems = navLinks.querySelectorAll('a');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuIcon = menuToggle.querySelector('i');
 
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      const icon = menuToggle.querySelector('i');
-      if (navLinks.classList.contains('active')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-      } else {
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
+    function setMenu(open) {
+      navLinks.classList.toggle('active', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuIcon.classList.toggle('fa-bars', !open);
+      menuIcon.classList.toggle('fa-times', open);
+    }
+
+    menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
+    navItems.forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+        setMenu(false);
+        menuToggle.focus();
       }
     });
-
-    // Close menu when a link is clicked
-    navItems.forEach(item => {
-      item.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        const icon = menuToggle.querySelector('i');
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-      });
+    document.addEventListener('click', event => {
+      if (navLinks.classList.contains('active') && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
     });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
+      if (event.matches) setMenu(false);
+    });
+
+    function highlightNavigation() {
+      let current = 'hero';
+      sections.forEach(section => {
+        if (section.getBoundingClientRect().top <= 130) current = section.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) current = 'contact';
+      navItems.forEach(link => {
+        const active = link.getAttribute('href') === '#' + current;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', highlightNavigation, { passive: true });
+    window.addEventListener('resize', highlightNavigation);
+    highlightNavigation();
   </script>
 </body>
 </html>
