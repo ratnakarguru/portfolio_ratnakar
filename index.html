@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Ratnakar Guru | Full-Stack Software Developer — React, Node.js, Python</title>
-<meta content="Portfolio of Ratnakar Guru, a full-stack software developer experienced in React.js, JavaScript, Node.js, Express.js, Python, REST APIs and SQL databases." name="description"/>
+<title>Ratnakar Guru | Python Developer</title>
+<meta content="Portfolio of Ratnakar Guru, a Python-focused developer building backend applications with FastAPI, Django, REST APIs, SQL and SQLAlchemy, with professional web development experience." name="description"/>
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -717,33 +717,46 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
-  </style>
+  
+    /* Language switch and education refinements */
+    .nav-actions { display:flex; align-items:center; gap:.8rem; flex-shrink:0; }
+    .language-toggle { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; min-height:44px; padding:.4rem .8rem; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-card); color:var(--text-main); font:500 .85rem var(--font-body); cursor:pointer; z-index:1001; white-space:nowrap; }
+    .language-toggle:hover { border-color:var(--accent); }
+    .cert-course { border-top:1px solid var(--border-color); margin-top:1.2rem; padding-top:1.2rem; }
+    .cert-course h3 { font-size:1.05rem; }
+    .cert-course p + p { margin-top:.5rem; }
+    .hero-text, .hero-image-wrapper { min-width:0; }
+    html[lang="ja"] { --font-body: 'Inter', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif; --font-heading: 'Poppins', 'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif; }
+    html[lang="ja"] .nav-links { gap:.65rem; }
+    @media (min-width:901px) and (max-width:1150px) { .nav-actions .social-icons { display:none; } nav .logo { font-size:1.15rem; } .nav-links a { font-size:.8rem; } }
+    @media (max-width:480px) { nav .logo { font-size:1.1rem; } .nav-actions { gap:.35rem; } .language-toggle { padding:.35rem .55rem; } .menu-toggle { min-width:44px; min-height:44px; } }
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" data-en="Skip to content" data-ja="本文へスキップ" href="#main-content">Skip to content</a>
 <!-- Navigation -->
 <header>
 <div class="container">
-<nav aria-label="Main navigation">
+<nav aria-label="Main navigation" data-label-en="Main navigation" data-label-ja="メインナビゲーション">
 <a class="logo" href="#hero">Ratnakar <span>Guru</span></a>
 <ul class="nav-links" id="site-navigation">
-<li><a class="active" href="#hero">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a class="active" data-en="Home" data-ja="ホーム" href="#hero">Home</a></li>
+<li><a data-en="About" data-ja="自己紹介" href="#about">About</a></li>
+<li><a data-en="Projects" data-ja="プロジェクト" href="#projects">Projects</a></li>
+<li><a data-en="Experience" data-ja="職務経験" href="#experience">Experience</a></li>
+<li><a data-en="Skills" data-ja="スキル" href="#skills">Skills</a></li>
+<li><a data-en="Education" data-ja="学歴" href="#education">Education</a></li>
+<li><a data-en="Contact" data-ja="お問い合わせ" href="#contact">Contact</a></li>
 </ul>
-<div class="social-icons">
+<div class="nav-actions"><div class="social-icons">
 <a aria-label="GitHub" href="https://github.com/ratnakarguru" rel="noopener noreferrer" target="_blank"><i class="fab fa-github"></i></a>
 <a aria-label="LinkedIn" href="https://linkedin.com/in/ratnakarguru-290a5023b" rel="noopener noreferrer" target="_blank"><i class="fab fa-linkedin"></i></a>
-<a aria-label="Email" href="mailto:ratnakarguru16@gmail.com"><i class="fas fa-envelope"></i></a>
-</div>
-<!-- Hamburger Icon -->
-<button aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button">
+<a aria-label="Email" data-label-en="Email" data-label-ja="メール" href="mailto:ratnakarguru16@gmail.com"><i class="fas fa-envelope"></i></a>
+</div><button aria-label="Switch to Japanese" class="language-toggle" id="language-toggle" type="button"><i aria-hidden="true" class="fas fa-language"></i><span lang="ja">日本語</span></button><button aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button">
 <i aria-hidden="true" class="fas fa-bars"></i>
-</button>
+</button></div>
+<!-- Hamburger Icon -->
+
 </nav>
 </div>
 </header>
@@ -753,31 +766,24 @@
 <div class="container">
 <div class="hero-content">
 <div class="hero-text">
-<div class="greeting">👋 Hi, I'm</div>
+<div class="greeting" data-en="👋 Hi, I'm" data-ja="👋 はじめまして">👋 Hi, I'm</div>
 <h1>Ratnakar <span>Guru</span></h1>
-<h2>Full-Stack Developer · React, Node.js &amp; Python</h2>
-<p>I’m a Computer Science graduate with nearly a year of professional experience building and maintaining web applications. I’ve worked with React, Node.js, Express.js, JavaScript and SQL on company projects, and I also build Python backend applications.</p>
-<div class="tech-stack">
-<div class="tech-item"><i class="fab fa-js" style="color: #F7DF1E;"></i><span>JavaScript</span></div>
-<div class="tech-item"><i class="fab fa-react" style="color: #61DAFB;"></i><span>React.js</span></div>
-<div class="tech-item"><i class="fab fa-node-js" style="color: #68A063;"></i><span>Node.js</span></div>
-<div class="tech-item"><i class="fas fa-server" style="color: #9CA3AF;"></i><span>Express.js</span></div>
-<div class="tech-item"><i class="fab fa-python" style="color: #3776AB;"></i><span>Python</span></div>
-<div class="tech-item"><i class="fas fa-database" style="color: #5C7CFA;"></i><span>SQL</span></div>
-</div>
+<h2 data-en="Python Developer" data-ja="Python開発エンジニア">Python Developer</h2>
+<p data-en="Computer Science and Engineering graduate focused on Python backend development, REST APIs and database-driven applications. I build projects with FastAPI, Django and SQLAlchemy, supported by nearly a year of professional web development experience." data-ja="コンピュータサイエンス・工学を専攻し、Pythonによるバックエンド開発、REST API、データベースを活用したアプリケーション開発に注力しています。約1年間の実務でのWeb開発経験を活かし、FastAPI、Django、SQLAlchemyを用いたプロジェクトに取り組んでいます。">Computer Science and Engineering graduate focused on Python backend development, REST APIs and database-driven applications. I build projects with FastAPI, Django and SQLAlchemy, supported by nearly a year of professional web development experience.</p>
+<div class="tech-stack"><div class="tech-item"><i aria-hidden="true" class="fab fa-python" style="color:#79B8F3;"></i><span>Python</span></div><div class="tech-item"><i aria-hidden="true" class="fas fa-bolt" style="color:#66D9C1;"></i><span>FastAPI</span></div><div class="tech-item"><i aria-hidden="true" class="fas fa-server" style="color:#80C6A3;"></i><span>Django</span></div><div class="tech-item"><i aria-hidden="true" class="fas fa-database" style="color:#8FA4FF;"></i><span>SQL</span></div><div class="tech-item"><i aria-hidden="true" class="fas fa-layer-group" style="color:#D9A6FF;"></i><span>SQLAlchemy</span></div><div class="tech-item"><i aria-hidden="true" class="fas fa-code" style="color:#AABaff;"></i><span>REST APIs</span></div></div>
 <div class="hero-buttons">
 <a class="btn btn-primary" href="#projects">
-<i class="fas fa-briefcase"></i> View My Projects →
+<i class="fas fa-briefcase"></i> <span data-en="View My Projects →" data-ja="プロジェクトを見る →">View My Projects →</span>
             </a>
 <!-- <a class="btn btn-outline" download="" href="Ratnakar_Guru_System_Developer_CV.pdf"><i class="far fa-file-pdf"></i> Download CV (PDF)</a> -->
 </div>
 <div class="location">
-<i class="fas fa-map-marker-alt"></i> India
+<i class="fas fa-map-marker-alt"></i> <span data-en="India" data-ja="インド">India</span>
           </div>
 </div>
 <div class="hero-image-wrapper">
 <div class="blob-bg"></div>
-<img alt="Portrait of Ratnakar Guru" decoding="async" src="profile.png"/>
+<img alt="Portrait of Ratnakar Guru" data-alt-en="Portrait of Ratnakar Guru" data-alt-ja="Ratnakar Guruのプロフィール写真" decoding="async" src="profile.png"/>
 </div>
 </div>
 </div>
@@ -785,109 +791,83 @@
 <!-- About Section -->
 <section id="about">
 <div class="container">
-<h2 class="section-title">About Me</h2>
-<p>I am a B.Tech Computer Science and Engineering graduate from Gandhi Institute For Technology, with nearly one year of professional experience in full-stack development, debugging and web application maintenance.</p>
-<p>My experience includes React.js, JavaScript, Node.js, Express.js and SQL from company projects at Orisys InfoTech. I also use Python, FastAPI, Django and relational databases in personal projects.</p>
-<p>At Orisys, I contributed to PatraTravels, a company travel application, and maintained government platforms including OFDC and MKCG. In my personal work, I explore REST APIs, authentication and full-stack development. I enjoy learning from experienced engineers and am interested in international opportunities, including Japan. I know a little Japanese and am eager to improve.</p>
+<h2 class="section-title" data-en="About Me" data-ja="自己紹介">About Me</h2>
+<p data-en="I am a B.Tech Computer Science and Engineering graduate from Gandhi Institute For Technology, focused on Python backend development, API integration and relational databases." data-ja="Gandhi Institute For Technologyでコンピュータサイエンス・工学の学士号（B.Tech）を取得しました。Pythonによるバックエンド開発、API連携、リレーショナルデータベースに注力しています。">I am a B.Tech Computer Science and Engineering graduate from Gandhi Institute For Technology, focused on Python backend development, API integration and relational databases.</p>
+<p data-en="My personal projects use Python, FastAPI, Django, SQLAlchemy and SQL to build REST APIs, authentication systems and database-driven applications. I also have nearly one year of professional experience in web development, debugging and application maintenance." data-ja="個人プロジェクトでは、Python、FastAPI、Django、SQLAlchemy、SQLを用いて、REST API、認証システム、データベースを活用したアプリケーションを開発しています。また、Web開発、デバッグ、アプリケーション保守において約1年間の実務経験があります。">My personal projects use Python, FastAPI, Django, SQLAlchemy and SQL to build REST APIs, authentication systems and database-driven applications. I also have nearly one year of professional experience in web development, debugging and application maintenance.</p>
+<p data-en="At Orisys InfoTech, I contributed to PatraTravels and maintained government platforms including OFDC and MKCG using JavaScript and SQL-based technologies. I am interested in international Python and software development opportunities, including Japan, and am continuing to improve my Japanese language skills." data-ja="Orisys InfoTechでは、PatraTravelsの開発に携わり、JavaScriptやSQL関連技術を用いて、OFDCやMKCGなどの政府向けプラットフォームの保守を担当しました。日本を含む海外でのPython開発やソフトウェア開発の仕事に関心があり、日本語の学習も続けています。">At Orisys InfoTech, I contributed to PatraTravels and maintained government platforms including OFDC and MKCG using JavaScript and SQL-based technologies. I am interested in international Python and software development opportunities, including Japan, and am continuing to improve my Japanese language skills.</p>
 </div>
 </section>
 <!-- Projects Section -->
 <section id="projects">
 <div class="container">
-<h2 class="section-title">Featured Projects</h2>
-<p class="section-intro">A mix of professional experience and independently built projects. Company work is clearly identified and is not presented as personal open-source code.</p>
+<h2 class="section-title" data-en="Featured Projects" data-ja="主なプロジェクト">Featured Projects</h2>
+<p class="section-intro" data-en="Selected Python backend projects and professional web development experience. Company projects are identified separately from personal open-source work." data-ja="Pythonによるバックエンド開発の個人プロジェクトと、Web開発の実務経験を紹介します。企業での開発案件と個人のオープンソースプロジェクトは区別して掲載しています。">Selected Python backend projects and professional web development experience. Company projects are identified separately from personal open-source work.</p>
 <div class="projects-grid"><article class="project-card">
-<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type">Company project · Orisys InfoTech</span></div>
-<h3>PatraTravels — Travel Application</h3>
-<p>Contributed to PatraTravels as part of my work at Orisys InfoTech. The application uses React.js, Node.js, Express.js and an SQL database, giving me hands-on experience with a JavaScript full-stack application in a professional setting.</p>
-<div class="project-tech"><span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>SQL</span></div>
-<small class="project-note">Professional company project. Source code is not publicly shared.</small>
-</article>
-<article class="project-card">
-<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type">Personal project · Full-stack</span></div>
-<h3>Workline — Job Portal</h3>
-<p>Developed a recruitment platform with a FastAPI backend and React frontend. The API supports authentication, user roles, candidate profiles, resume uploads and job listings, using SQLAlchemy for database access. Configured CORS for local development and the deployed frontend.</p>
+<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type" data-en="Personal project · Full-stack" data-ja="個人開発・フルスタック">Personal project · Full-stack</span></div>
+<h3 data-en="Workline — Job Portal" data-ja="Workline — 求人ポータル">Workline — Job Portal</h3>
+<p data-en="Developed a recruitment platform with a FastAPI backend and React frontend. The API supports authentication, user roles, candidate profiles, resume uploads and job listings, using SQLAlchemy for database access. Configured CORS for local development and the deployed frontend." data-ja="FastAPIをバックエンド、Reactをフロントエンドとする採用プラットフォームを開発しました。APIでは認証、ユーザー権限、応募者プロフィール、履歴書のアップロード、求人情報の管理に対応し、データベースアクセスにはSQLAlchemyを使用しています。ローカル開発環境と公開済みフロントエンド向けにCORSを設定しました。">Developed a recruitment platform with a FastAPI backend and React frontend. The API supports authentication, user roles, candidate profiles, resume uploads and job listings, using SQLAlchemy for database access. Configured CORS for local development and the deployed frontend.</p>
 <div class="project-tech"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>React</span><span>REST APIs</span></div>
 <div class="project-actions">
-<a href="https://github.com/ratnakarguru/jobportal" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> Source code</a>
-<a href="https://worklinejob.pages.dev" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live demo</a>
+<a href="https://github.com/ratnakarguru/jobportal" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> <span data-en="Source code" data-ja="ソースコード">Source code</span></a>
+<a href="https://worklinejob.pages.dev" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fas fa-external-link-alt"></i> <span data-en="Live demo" data-ja="公開デモ">Live demo</span></a>
 </div>
-</article>
-<article class="project-card">
-<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type">Personal project · Backend</span></div>
-<h3>URL Shortener &amp; Analytics</h3>
-<p>Developed a Django service that creates short URLs, supports custom aliases, redirects users to the original address and tracks click statistics. Includes documented REST endpoints and a SQLite database for local development.</p>
+</article><article class="project-card">
+<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type" data-en="Personal project · Backend" data-ja="個人開発・バックエンド">Personal project · Backend</span></div>
+<h3 data-en="URL Shortener &amp; Analytics" data-ja="URL短縮・アクセス分析サービス">URL Shortener &amp; Analytics</h3>
+<p data-en="Developed a Django service that creates short URLs, supports custom aliases, redirects users to the original address and tracks click statistics. Includes documented REST endpoints and a SQLite database for local development." data-ja="Djangoを使用し、短縮URLの作成、任意のエイリアスの設定、元のURLへのリダイレクト、クリック数の集計を行うサービスを開発しました。REST APIのドキュメントを備え、ローカル開発にはSQLiteを使用しています。">Developed a Django service that creates short URLs, supports custom aliases, redirects users to the original address and tracks click statistics. Includes documented REST endpoints and a SQLite database for local development.</p>
 <div class="project-tech"><span>Python</span><span>Django</span><span>SQLite</span><span>REST APIs</span></div>
-<div class="project-actions"><a href="https://github.com/ratnakarguru/url_shortener" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> Source code &amp; API docs</a></div>
-</article>
-<article class="project-card">
-<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type">Personal project · Authentication</span></div>
-<h3>Domain Auth — Google Sign-In</h3>
-<p>Built a cross-platform authentication assignment using Google OAuth and Firebase Authentication. Implemented verified-email and exact-domain checks, protected dashboard navigation, session restoration and sign-out. Deployed a web version and produced an Android build.</p>
-<div class="project-tech"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Firebase Auth</span><span>OAuth 2.0</span></div>
-<div class="project-actions">
-<a href="https://github.com/ratnakarguru/domain-auth-app" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> Source code</a>
-<a href="https://ratnakar-domain-auth-app.netlify.app" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fas fa-external-link-alt"></i> Live demo</a>
-</div>
-<small class="project-note">Dashboard access requires an eligible verified email domain.</small>
+<div class="project-actions"><a href="https://github.com/ratnakarguru/url_shortener" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> <span data-en="Source code &amp; API docs" data-ja="ソースコード・API仕様書">Source code &amp; API docs</span></a></div>
+</article><article class="project-card">
+<div class="project-header"><i aria-hidden="true" class="far fa-folder-open folder-icon"></i><span class="project-type" data-en="Company project · Orisys InfoTech" data-ja="企業開発案件・Orisys InfoTech">Company project · Orisys InfoTech</span></div>
+<h3 data-en="PatraTravels — Travel Application" data-ja="PatraTravels — 旅行アプリケーション">PatraTravels — Travel Application</h3>
+<p data-en="Contributed to PatraTravels as part of my work at Orisys InfoTech. The application uses React.js, Node.js, Express.js and an SQL database, giving me hands-on experience with a JavaScript full-stack application in a professional setting." data-ja="Orisys InfoTechでの業務の一環としてPatraTravelsの開発に携わりました。React.js、Node.js、Express.js、SQLデータベースを使用したJavaScriptフルスタックアプリケーションの実務経験を積みました。">Contributed to PatraTravels as part of my work at Orisys InfoTech. The application uses React.js, Node.js, Express.js and an SQL database, giving me hands-on experience with a JavaScript full-stack application in a professional setting.</p>
+<div class="project-tech"><span>React.js</span><span>JavaScript</span><span>Node.js</span><span>Express.js</span><span>SQL</span></div>
+<small class="project-note" data-en="Professional company project. Source code is not publicly shared." data-ja="企業での開発案件のため、ソースコードは非公開です。">Professional company project. Source code is not publicly shared.</small>
 </article>
 
+
+
 </div>
-<a class="btn btn-outline all-projects" href="https://github.com/ratnakarguru?tab=repositories" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> Explore GitHub repositories</a>
+<a class="btn btn-outline all-projects" href="https://github.com/ratnakarguru?tab=repositories" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> <span data-en="Explore GitHub repositories" data-ja="GitHubリポジトリを見る">Explore GitHub repositories</span></a>
 </div>
 </section>
 <!-- Experience Section -->
 <section id="experience">
 <div class="container">
-<h2 class="section-title">Experience</h2>
+<h2 class="section-title" data-en="Experience" data-ja="職務経験">Experience</h2>
 <div class="timeline">
 <div class="timeline-card">
 <div class="timeline-header">
 <div class="timeline-title">
-<h3>Developer Intern</h3>
-<h4>Orisys InfoTech Pvt. Ltd. | Bhubaneswar</h4>
+<h3 data-en="Developer Intern" data-ja="開発インターン">Developer Intern</h3>
+<h4 data-en="Orisys InfoTech Pvt. Ltd. | Bhubaneswar" data-ja="Orisys InfoTech Pvt. Ltd. ｜ ブバネーシュワル">Orisys InfoTech Pvt. Ltd. | Bhubaneswar</h4>
 </div>
-<div class="timeline-date">Apr 2025 — Mar 2026</div>
+<div class="timeline-date" data-en="Apr 2025 — Mar 2026" data-ja="2025年4月〜2026年3月">Apr 2025 — Mar 2026</div>
 </div>
 <div class="timeline-content">
 <ul>
-<li>Contributed to PatraTravels, an Orisys travel application using React.js, Node.js, Express.js and an SQL database.</li>
-<li>Developed and maintained features for two live government platforms (OFDC and MKCG) using JavaScript, jQuery and MySQL.</li>
-<li>Developed and tested REST APIs with Postman and investigated production issues.</li>
-<li>Optimized SQL queries to improve page performance and reduce database load.</li>
-<li>Collaborated in Agile sprints and code reviews, documenting fixes and improvements.</li>
+<li data-en="Contributed to PatraTravels, an Orisys travel application using React.js, Node.js, Express.js and an SQL database." data-ja="React.js、Node.js、Express.js、SQLデータベースを使用したOrisysの旅行アプリケーションPatraTravelsの開発に携わりました。">Contributed to PatraTravels, an Orisys travel application using React.js, Node.js, Express.js and an SQL database.</li>
+<li data-en="Developed and maintained features for two live government platforms (OFDC and MKCG) using JavaScript, jQuery and MySQL." data-ja="JavaScript、jQuery、MySQLを用いて、稼働中の2つの政府向けプラットフォーム（OFDC、MKCG）の機能開発および保守を担当しました。">Developed and maintained features for two live government platforms (OFDC and MKCG) using JavaScript, jQuery and MySQL.</li>
+<li data-en="Developed and tested REST APIs with Postman and investigated production issues." data-ja="REST APIの開発とPostmanによるテストを行い、本番環境での問題を調査しました。">Developed and tested REST APIs with Postman and investigated production issues.</li>
+<li data-en="Optimized SQL queries to improve page performance and reduce database load." data-ja="SQLクエリを最適化し、ページの処理性能を改善するとともに、データベースへの負荷を軽減しました。">Optimized SQL queries to improve page performance and reduce database load.</li>
+<li data-en="Collaborated in Agile sprints and code reviews, documenting fixes and improvements." data-ja="アジャイル開発のスプリントやコードレビューに参加し、修正内容や改善点を文書化しました。">Collaborated in Agile sprints and code reviews, documenting fixes and improvements.</li>
 </ul>
 </div>
 </div>
+
 <div class="timeline-card">
 <div class="timeline-header">
 <div class="timeline-title">
-<h3>Python Trainee</h3>
-<h4>Lakshay Institute of Technology | Bhubaneswar</h4>
+<h3 data-en="Web Development Intern" data-ja="Web開発インターン">Web Development Intern</h3>
+<h4 data-en="Aspire InfoLab | Hyderabad" data-ja="Aspire InfoLab ｜ ハイデラバード">Aspire InfoLab | Hyderabad</h4>
 </div>
-<div class="timeline-date">Jun 2024 — Nov 2024</div>
-</div>
-<div class="timeline-content">
-<ul>
-<li>Built a Student Database Management System with full CRUD functionality.</li>
-<li>Designed a Tkinter GUI to improve system usability and interface interaction.</li>
-<li>Deepened expertise in Python, relational database design (MySQL), and data management skills.</li>
-</ul>
-</div>
-</div>
-<div class="timeline-card">
-<div class="timeline-header">
-<div class="timeline-title">
-<h3>Web Development Intern</h3>
-<h4>Aspire InfoLab | Hyderabad</h4>
-</div>
-<div class="timeline-date">Sep 2023 — Oct 2023</div>
+<div class="timeline-date" data-en="Sep 2023 — Oct 2023" data-ja="2023年9月〜2023年10月">Sep 2023 — Oct 2023</div>
 </div>
 <div class="timeline-content">
 <ul>
-<li>Built responsive HTML/CSS blogs and portfolio sites.</li>
-<li>Conducted QA testing for Happily Health &amp; Spotify applications.</li>
-<li>Logged bugs and created 25 test cases in MS Excel to support defect tracking.</li>
+<li data-en="Built responsive HTML/CSS blogs and portfolio sites." data-ja="HTML・CSSを使用したレスポンシブなブログおよびポートフォリオサイトを作成しました。">Built responsive HTML/CSS blogs and portfolio sites.</li>
+<li data-en="Conducted QA testing for Happily Health &amp; Spotify applications." data-ja="Happily HealthおよびSpotifyアプリケーションの品質保証（QA）テストを実施しました。">Conducted QA testing for Happily Health &amp; Spotify applications.</li>
+<li data-en="Logged bugs and created 25 test cases in MS Excel to support defect tracking." data-ja="不具合管理を支援するため、MS Excelで不具合を記録し、25件のテストケースを作成しました。">Logged bugs and created 25 test cases in MS Excel to support defect tracking.</li>
 </ul>
 </div>
 </div>
@@ -897,23 +877,23 @@
 <!-- Skills Section -->
 <section id="skills">
 <div class="container">
-<h2 class="section-title">Skills</h2>
+<h2 class="section-title" data-en="Skills" data-ja="スキル">Skills</h2>
 <div class="skills-grid">
 <div class="skill-category">
-<h3>Backend &amp; API Development</h3>
-<div class="skill-tags"><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Django</span><span class="skill-tag">SQLAlchemy</span><span class="skill-tag">REST APIs</span><span class="skill-tag">API Integration</span></div>
+<h3 data-en="Backend &amp; API Development" data-ja="バックエンド・API開発">Backend &amp; API Development</h3>
+<div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Django</span><span class="skill-tag">SQLAlchemy</span><span class="skill-tag">REST APIs</span><span class="skill-tag" data-en="API Integration" data-ja="API連携">API Integration</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span></div>
 </div>
 <div class="skill-category">
-<h3>Frontend Development</h3>
-<div class="skill-tags"><span class="skill-tag">JavaScript (ES6+)</span><span class="skill-tag">React.js</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">jQuery</span><span class="skill-tag">React Native (Expo)</span></div>
+<h3 data-en="Frontend Development" data-ja="フロントエンド開発">Frontend Development</h3>
+<div class="skill-tags"><span class="skill-tag">JavaScript (ES6+)</span><span class="skill-tag">React.js</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">jQuery</span></div>
 </div>
 <div class="skill-category">
-<h3>Databases &amp; Tools</h3>
-<div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">Microsoft SQL Server</span><span class="skill-tag">SQLite</span><span class="skill-tag">Git / GitHub</span><span class="skill-tag">Postman</span><span class="skill-tag">AWS (Basic)</span></div>
+<h3 data-en="Databases &amp; Tools" data-ja="データベース・開発ツール">Databases &amp; Tools</h3>
+<div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">Microsoft SQL Server</span><span class="skill-tag">SQLite</span><span class="skill-tag">Git / GitHub</span><span class="skill-tag">Postman</span><span class="skill-tag" data-en="AWS (Basic)" data-ja="AWS（基礎）">AWS (Basic)</span></div>
 </div>
 <div class="skill-category">
-<h3>Development Practices</h3>
-<div class="skill-tags"><span class="skill-tag">Debugging</span><span class="skill-tag">API Testing</span><span class="skill-tag">Manual Testing</span><span class="skill-tag">pytest</span><span class="skill-tag">Agile / Scrum</span><span class="skill-tag">OOP</span><span class="skill-tag">Code Reviews</span></div>
+<h3 data-en="Development Practices" data-ja="開発手法">Development Practices</h3>
+<div class="skill-tags"><span class="skill-tag" data-en="Debugging" data-ja="デバッグ">Debugging</span><span class="skill-tag" data-en="API Testing" data-ja="APIテスト">API Testing</span><span class="skill-tag" data-en="Manual Testing" data-ja="手動テスト">Manual Testing</span><span class="skill-tag">pytest</span><span class="skill-tag" data-en="Agile / Scrum" data-ja="アジャイル・スクラム">Agile / Scrum</span><span class="skill-tag" data-en="OOP" data-ja="オブジェクト指向（OOP）">OOP</span><span class="skill-tag" data-en="Code Reviews" data-ja="コードレビュー">Code Reviews</span></div>
 </div>
 </div>
 </div>
@@ -921,32 +901,32 @@
 <!-- Education & Certifications -->
 <section id="education">
 <div class="container">
-<h2 class="section-title">Education &amp; Certifications</h2>
+<h2 class="section-title" data-en="Education &amp; Certifications" data-ja="学歴・修了証明">Education &amp; Certifications</h2>
 <div class="edu-wrapper">
 <div class="edu-card">
-<h3>B.Tech in Computer Science &amp; Engineering</h3>
-<h4>Gandhi Institute For Technology (GIFT), Bhubaneswar</h4>
-<p>Graduated: June 2025</p>
-<p>CGPA: 7.77 / 10</p>
+<h3 data-en="B.Tech in Computer Science &amp; Engineering" data-ja="コンピュータサイエンス・工学 学士（B.Tech）">B.Tech in Computer Science &amp; Engineering</h3>
+<h4 data-en="Gandhi Institute For Technology (GIFT), Bhubaneswar" data-ja="Gandhi Institute For Technology（GIFT）、ブバネーシュワル">Gandhi Institute For Technology (GIFT), Bhubaneswar</h4>
+<p data-en="Graduated: June 2025" data-ja="卒業：2025年6月">Graduated: June 2025</p>
+<p data-en="CGPA: 7.77 / 10" data-ja="CGPA：7.77 / 10">CGPA: 7.77 / 10</p>
 </div>
-<div class="edu-card">
-<h3>Professional Certifications</h3>
+
+<div class="edu-card"><h3 data-en="Higher Secondary Education (Class 12 — PCMB)" data-ja="後期中等教育（第12学年・物理・化学・数学・生物）">Higher Secondary Education (Class 12 — PCMB)</h3><h4 data-en="Nachuni Higher Secondary School, Nachuni" data-ja="Nachuni Higher Secondary School、ナチュニ">Nachuni Higher Secondary School, Nachuni</h4><p data-en="Sep 2019 — Aug 2021" data-ja="2019年9月〜2021年8月">Sep 2019 — Aug 2021</p></div><div class="edu-card"><h3 data-en="Secondary Education (Class 10)" data-ja="中等教育（第10学年）">Secondary Education (Class 10)</h3><h4 data-en="Nachuni Nodal High School" data-ja="Nachuni Nodal High School">Nachuni Nodal High School</h4><p data-en="Completed: June 2019" data-ja="修了：2019年6月">Completed: June 2019</p></div><div class="edu-card">
+<h3 data-en="Professional Certifications" data-ja="資格・修了証明">Professional Certifications</h3>
 <ul style="list-style-type: none; margin-top: 0.5rem; color: var(--text-muted);">
-<li style="margin-bottom: 0.5rem;"><i class="fas fa-certificate" style="color: var(--accent); margin-right: 0.5rem;"></i> HTML &amp; CSS (Infosys SpringBoard)</li>
-<li style="margin-bottom: 0.5rem;"><i class="fas fa-certificate" style="color: var(--accent); margin-right: 0.5rem;"></i> Manual Testing (Infosys SpringBoard)</li>
-<li><i class="fas fa-certificate" style="color: var(--accent); margin-right: 0.5rem;"></i> Python &amp; MySQL Internship (Lakshay Institute)</li>
+<li style="margin-bottom: 0.5rem;"><i class="fas fa-certificate" style="color: var(--accent); margin-right: 0.5rem;"></i> <span data-en="HTML &amp; CSS (Infosys SpringBoard)" data-ja="HTML・CSS（Infosys Springboard）">HTML &amp; CSS (Infosys SpringBoard)</span></li>
+<li style="margin-bottom: 0.5rem;"><i class="fas fa-certificate" style="color: var(--accent); margin-right: 0.5rem;"></i> <span data-en="Manual Testing (Infosys SpringBoard)" data-ja="手動テスト（Infosys Springboard）">Manual Testing (Infosys SpringBoard)</span></li>
+
 </ul>
-</div>
-</div>
+<div class="cert-course"><h3 data-en="Python &amp; MySQL — Certification Course" data-ja="Python・MySQL 修了認定コース">Python &amp; MySQL — Certification Course</h3><h4 data-en="Lakshay Institute of Technology | Bhubaneswar" data-ja="Lakshay Institute of Technology ｜ ブバネーシュワル">Lakshay Institute of Technology | Bhubaneswar</h4><p data-en="Jun 2024 — Nov 2024" data-ja="2024年6月〜2024年11月">Jun 2024 — Nov 2024</p><p data-en="Completed practical training in Python, MySQL and relational database design. Built a Student Database Management System with CRUD operations and a Tkinter GUI." data-ja="Python、MySQL、リレーショナルデータベース設計の実践的な研修を修了しました。CRUD操作とTkinterによるGUIを備えた学生データベース管理システムを開発しました。">Completed practical training in Python, MySQL and relational database design. Built a Student Database Management System with CRUD operations and a Tkinter GUI.</p></div></div></div>
 </div>
 </section>
 <section id="contact">
 <div class="container">
 <div class="contact-panel">
-<h2 class="section-title">Get in Touch</h2>
-<p>I’m open to software development and full-stack engineering opportunities, including international roles. Let’s connect about React, Node.js, Python, APIs or web applications.</p>
+<h2 class="section-title" data-en="Get in Touch" data-ja="お問い合わせ">Get in Touch</h2>
+<p data-en="I am open to Python developer, backend developer and software engineering opportunities, including roles in Japan. Let’s connect about Python, FastAPI, Django, REST APIs and database-driven applications." data-ja="Python開発、バックエンド開発、ソフトウェアエンジニアリングの仕事を探しています。日本での就業機会にも関心があります。Python、FastAPI、Django、REST API、データベースを活用したアプリケーション開発について、ぜひご連絡ください。">I am open to Python developer, backend developer and software engineering opportunities, including roles in Japan. Let’s connect about Python, FastAPI, Django, REST APIs and database-driven applications.</p>
 <div class="contact-links">
-<a class="btn btn-primary" href="mailto:ratnakarguru16@gmail.com"><i aria-hidden="true" class="fas fa-envelope"></i> Email me</a>
+<a class="btn btn-primary" href="mailto:ratnakarguru16@gmail.com"><i aria-hidden="true" class="fas fa-envelope"></i> <span data-en="Email me" data-ja="メールで連絡">Email me</span></a>
 <a class="btn btn-outline" href="https://github.com/ratnakarguru" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-github"></i> GitHub</a>
 <a class="btn btn-outline" href="https://linkedin.com/in/ratnakarguru-290a5023b" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" class="fab fa-linkedin"></i> LinkedIn</a>
 </div>
@@ -958,7 +938,7 @@
 <footer>
 <div class="container">
 <div class="footer-logo">Ratnakar <span>Guru</span></div>
-<div class="footer-text">
+<div class="footer-text" data-en="© 2026 Ratnakar Guru. All rights reserved." data-ja="© 2026 Ratnakar Guru. 無断転載を禁じます。">
         © 2026 Ratnakar Guru. All rights reserved.
       </div>
 </div>
@@ -973,7 +953,7 @@
     function setMenu(open) {
       navLinks.classList.toggle('active', open);
       menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.setAttribute('aria-label', document.documentElement.lang === 'ja' ? (open ? 'メニューを閉じる' : 'メニューを開く') : (open ? 'Close navigation' : 'Open navigation'));
       menuIcon.classList.toggle('fa-bars', !open);
       menuIcon.classList.toggle('fa-times', open);
     }
@@ -987,7 +967,7 @@
       }
     });
     document.addEventListener('click', event => {
-      if (navLinks.classList.contains('active') && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+      if (navLinks.classList.contains('active') && !navLinks.contains(event.target) && !menuToggle.contains(event.target) && !document.getElementById('language-toggle').contains(event.target)) setMenu(false);
     });
     window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
       if (event.matches) setMenu(false);
@@ -1009,6 +989,34 @@
     window.addEventListener('scroll', highlightNavigation, { passive: true });
     window.addEventListener('resize', highlightNavigation);
     highlightNavigation();
-  </script>
+  
+    // Built-in Japanese localization. No external translation API or API key.
+    const languageToggle = document.getElementById('language-toggle');
+    const languageLabel = languageToggle.querySelector('span');
+    const description = document.querySelector('meta[name="description"]');
+    const pageInfo = {
+      en: { title: 'Ratnakar Guru | Python Developer', description: 'Portfolio of Ratnakar Guru, a Python-focused developer building backend applications with FastAPI, Django, REST APIs, SQL and SQLAlchemy, with professional web development experience.' },
+      ja: { title: 'Ratnakar Guru | Python開発エンジニア', description: 'Ratnakar Guruのポートフォリオ。FastAPI、Django、REST API、SQL、SQLAlchemyを用いたPythonバックエンド開発の個人プロジェクトとWeb開発の実務経験を紹介します。' }
+    };
+    function setLanguage(language) {
+      const lang = language === 'ja' ? 'ja' : 'en';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-en][data-ja]').forEach(el => { el.textContent = el.dataset[lang]; });
+      document.querySelectorAll('[data-label-en]').forEach(el => { el.setAttribute('aria-label', lang === 'ja' ? el.dataset.labelJa : el.dataset.labelEn); });
+      document.querySelectorAll('[data-alt-en]').forEach(el => { el.alt = lang === 'ja' ? el.dataset.altJa : el.dataset.altEn; });
+      languageLabel.textContent = lang === 'ja' ? 'English' : '日本語';
+      languageLabel.lang = lang === 'ja' ? 'en' : 'ja';
+      languageToggle.setAttribute('aria-label', lang === 'ja' ? '英語に切り替える' : 'Switch to Japanese');
+      document.title = pageInfo[lang].title;
+      description.content = pageInfo[lang].description;
+      setMenu(false);
+      highlightNavigation();
+      try { localStorage.setItem('portfolio-language', lang); } catch (_) { /* Storage may be disabled. */ }
+    }
+    languageToggle.addEventListener('click', () => setLanguage(document.documentElement.lang === 'ja' ? 'en' : 'ja'));
+    let savedLanguage = 'en';
+    try { savedLanguage = localStorage.getItem('portfolio-language') || 'en'; } catch (_) {}
+    setLanguage(savedLanguage);
+</script>
 </body>
 </html>
